@@ -9,20 +9,6 @@
 --
 -- Here, the cached buffer will be replaced when toggle is closed with ctrl-d.
 
--- Example usage:
---[[
-  Save this file as <path_to_config>/plugin/21_toggleterm.lua
-  In plugin/20_keymaps.lua, modify <leader>tt and <leader>tT as follows:
-
-  local tmap_leader = function(suffix, rhs, desc)
-    vim.keymap.set('t', '<Leader>' .. suffix, rhs, { desc = desc })
-  end
-  nmap_leader('tt', '<Cmd>lua Config.toggleterm_vertical()<CR>',   'ToggleTerminal (vertical)')
-  tmap_leader('tt', '<Cmd>lua Config.toggleterm_vertical()<CR>',   'ToggleTerminal (vertical)')
-  nmap_leader('tT', '<Cmd>lua Config.toggleterm_horizontal()<CR>', 'ToggleTerminal (horizontal)')
-  tmap_leader('tT', '<Cmd>lua Config.toggleterm_horizontal()<CR>', 'ToggleTerminal (horizontal)')
---]]
-
 local state = { toggle = { win = -1, buf = -1 } }
 
 local edit_alternative = function()
