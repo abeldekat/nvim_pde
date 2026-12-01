@@ -281,7 +281,6 @@ nmap_leader('tt', '<Cmd>vertical term<CR>',                            'Terminal
 nmap_leader('tT', '<Cmd>horizontal term<CR>',                          'Terminal (horizontal)')
 
 -- The space key as mapping in terminal mode makes it difficult to type an actual space
--- The mapping below can also be used to toggle "off" a horizontal terminal
 vim.keymap.set({ 'n', 't'}, '<C-/>', '<Cmd>lua Config.toggleterm()<CR>', { desc = 'ToggleTerm'})
 
 local function on_termopen() -- ...added...
