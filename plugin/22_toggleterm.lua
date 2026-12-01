@@ -1,15 +1,14 @@
 ---@diagnostic disable: undefined-global
--- A simple toggle terminal, caching a single terminal buffer.
--- Only splits horizontally or vertically.
--- To be used as a dropin replacement for MiniMax <leader>tt and <leader>tT.
+-- A simple toggle terminal, caching a single terminal buffer
 --
--- In Neovim, in terminal mode, any terminal can be closed with ctrl-d("exit").
--- Its buffer will be gone and if possible its window will be closed.
--- This also prevents a buffer picker from being cluttered with buffer terminals.
---
--- Here, the cached buffer will be replaced when toggle is closed with ctrl-d.
+-- - Only splits vertically and horizontally, guessing and caching the
+--   current direction on toggle off. Change direction using CTRL_W-{J/K}.
+-- - When its window displays another buffer, the next toggle will always be "on".
+-- - In Neovim, in terminal mode, a terminal can be closed with ctrl-d("exit").
+--   Its buffer and if possible its window will be closed.
+--   Here, the cached buffer will be replaced when toggle is closed with ctrl-d.
 
-local state = { toggle = { win = -1, buf = -1 } }
+local state = { toggle = { win = -1, buf = -1 }, direction = 'vertical ' }
 
 local edit_alternative = function()
   local ok, _ = pcall(vim.cmd.edit, '#')
@@ -21,18 +20,27 @@ end
 
 local is_on = function()
   local t = state.toggle
+  -- Toggle is only on if its window still displays its buffer
   return vim.api.nvim_win_is_valid(t.win) and vim.api.nvim_win_get_buf(t.win) == t.buf
 end
 
-local toggle_off = function() vim.api.nvim_win_hide(state.toggle.win) end
+local toggle_off = function()
+  if vim.fn.winnr('$') > 1 then
+    -- Guess and remember current direction
+    local info = vim.fn.getwininfo(state.toggle.win)
+    state.direction = info[1].width == vim.o.columns and 'horizontal ' or 'vertical '
+  end
+  -- Close window and hide buffer
+  vim.api.nvim_win_hide(state.toggle.win)
+end
 
-local toggle_on = function(direction)
+local toggle_on = function()
   local t = state.toggle
 
   -- Ensure unlisted scratch buffer
   if not vim.api.nvim_buf_is_valid(t.buf) then t.buf = vim.api.nvim_create_buf(false, true) end
   -- Split. Not using 'sbuffer' because it respects 'switchbuf'
-  vim.cmd((direction and direction .. ' ' or '') .. 'split | buffer ' .. t.buf)
+  vim.cmd('botright ' .. state.direction .. 'split | buffer ' .. t.buf)
   -- Ensure terminal
   if vim.bo[t.buf].buftype ~= 'terminal' then vim.cmd.terminal() end
   -- Ensure insert mode
@@ -41,7 +49,7 @@ local toggle_on = function(direction)
   return { win = vim.api.nvim_get_current_win(), buf = t.buf }
 end
 
-local toggle = function(direction)
+Config.toggleterm = function()
   local t = state.toggle
 
   -- First toggle "off" if toggle is "on" in another tabpage
@@ -49,13 +57,14 @@ local toggle = function(direction)
 
   -- Do toggle "on"
   if not is_on() then
-    state.toggle = toggle_on(direction)
+    state.toggle = toggle_on()
     return
   end
 
   -- Do toggle "off"
   if vim.fn.winnr('$') > 1 then
     toggle_off()
+    vim.cmd('wincmd p')
     return
   end
 
@@ -63,6 +72,3 @@ local toggle = function(direction)
   -- Can occur when toggle is on, after "CTRL_W-o" from inside toggle window
   edit_alternative()
 end
-
-Config.toggleterm_horizontal = function() toggle('botright') end
-Config.toggleterm_vertical = function() toggle('botright vertical') end

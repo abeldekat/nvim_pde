@@ -1,12 +1,8 @@
-carbonfox
 catppuccin-nvim
 catppuccin-frappe
 catppuccin-latte
 catppuccin-macchiato
 catppuccin-mocha
-dawnfox
-dayfox
-duskfox
 everforest
 gruvbox-material
 melange
@@ -21,8 +17,5 @@ minischeme
 minispring
 minisummer
 miniwinter
-nightfox
-nordfox
 randomhue
-terafox
 thorn

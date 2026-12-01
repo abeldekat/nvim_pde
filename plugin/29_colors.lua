@@ -32,7 +32,6 @@ local specs = {
   everforest = { src = 'https://github.com/sainnhe/everforest', name = 'colors_everforest' },
   ['gruvbox-material'] = { src = 'https://github.com/sainnhe/gruvbox-material', name = 'colors_gruvbox-material' },
   melange = { src = 'https://github.com/savq/melange-nvim', name = 'colors_melange' },
-  nightfox = { src = 'https://github.com/edeneast/nightfox.nvim', name = 'colors_nightfox' },
   thorn = { src = 'https://github.com/jpwol/thorn.nvim', name = 'colors_thorn' },
 }
 
@@ -45,8 +44,6 @@ local to_config_name = function(color_name)
     config_name = 'hues'
   elseif config_name:find('catppuccin', 1, true) then
     config_name = 'catppuccin'
-  elseif config_name:find('fox', 1, true) then
-    config_name = 'nightfox'
   end
   return config_name
 end

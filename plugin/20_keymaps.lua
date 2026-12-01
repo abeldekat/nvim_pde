@@ -66,9 +66,6 @@ end
 local xmap_leader = function(suffix, rhs, desc)
   vim.keymap.set('x', '<Leader>' .. suffix, rhs, { desc = desc })
 end
-local tmap_leader = function(suffix, rhs, desc)
-  vim.keymap.set('t', '<Leader>' .. suffix, rhs, { desc = desc })
-end
 
 -- b is for 'Buffer'.
 local new_scratch_buffer = function()
@@ -276,18 +273,16 @@ nmap_leader('sr', '<Cmd>lua MiniSessions.restart()<CR>',        'Restart') -- sR
 nmap_leader('sw', '<Cmd>lua MiniSessions.write()<CR>',          'Write current')
 
 -- t is for 'Terminal' and 'minitest'(added)
-local toggle_vertical = '<Cmd>lua Config.toggleterm_vertical()<CR>'
-local toggle_horizontal = '<Cmd>lua Config.toggleterm_horizontal()<CR>'
 nmap_leader('ta', '<Cmd>lua MiniTest.run()<CR>',                       'Test run all')
 nmap_leader('tf', '<Cmd>lua MiniTest.run_file()<CR>',                  'Test run file')
 nmap_leader('tl', '<Cmd>lua MiniTest.run_at_location()<CR>',           'Test run location')
-nmap_leader('tn', '<Cmd>vertical term<CR>',                            'Terminal (vertical)') -- tt
-nmap_leader('tN', '<Cmd>horizontal term<CR>',                          'Terminal (horizontal)') -- tT
 nmap_leader('ts', '<Cmd>lua Config.minitest_screenshots.browse()<CR>', 'Test show screenshot')
-nmap_leader('tt', toggle_vertical,                                     'ToggleTerminal (vertical)')
-tmap_leader('tt', toggle_vertical,                                     'ToggleTerminal (vertical)')
-nmap_leader('tT', toggle_horizontal,                                   'ToggleTerminal (horizontal)')
-tmap_leader('tT', toggle_horizontal,                                   'ToggleTerminal (horizontal)')
+nmap_leader('tt', '<Cmd>vertical term<CR>',                            'Terminal (vertical)')
+nmap_leader('tT', '<Cmd>horizontal term<CR>',                          'Terminal (horizontal)')
+
+-- The space key as mapping in terminal mode makes it difficult to type an actual space
+-- The mapping below can also be used to toggle "off" a horizontal terminal
+vim.keymap.set({ 'n', 't'}, '<C-/>', '<Cmd>lua Config.toggleterm()<CR>', { desc = 'ToggleTerm'})
 
 local function on_termopen() -- ...added...
   local opts = { buf = 0 }

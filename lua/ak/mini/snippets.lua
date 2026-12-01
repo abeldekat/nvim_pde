@@ -1,6 +1,8 @@
 ---@diagnostic disable: undefined-global
 local mini_snippets, config_path = require('mini.snippets'), vim.fn.stdpath('config')
-local stop_session_after_jumping_to_final_tabstop = false
+
+-- Prevent having to press ctrl-c inside nested snippets in order to move on
+local stop_session_after_jumping_to_final_tabstop = true
 local stop_all_sessions_on_normal_mode_exit = false
 
 local latex_patterns = { 'latex/**/*.json', '**/latex.json' }
