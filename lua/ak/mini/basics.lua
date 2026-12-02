@@ -9,9 +9,13 @@
 require('mini.basics').setup({
   options = { basic = false },
   mappings = {
-    -- Create `<C-hjkl>` mappings for window navigation
-    windows = false, -- used for visit navigation...
+    -- Create `<C-hjkl>` mappings for window navigation.
+    -- Using kanata, the "control" is on "j". Thus ctrl-w is easy to type.
+    -- When navigating windows, ctrl-w{w/p} is most useful.
+    windows = false,
     -- Create `<M-hjkl>` mappings for navigation in Insert and Command modes
     move_with_alt = true,
+    -- Make */# not move cursor and better integrated n/N
+    search = true,
   },
 })

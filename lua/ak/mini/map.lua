@@ -10,12 +10,3 @@ map.setup({
     map.gen_integration.diagnostic(),
   },
 })
-
--- Map built-in navigation characters to force map refresh
-for _, key in ipairs({ 'n', 'N', '*', '#' }) do
-  local rhs = key
-    -- Also open enough folds when jumping to the next match
-    .. 'zv'
-    .. '<Cmd>lua MiniMap.refresh({}, { lines = false, scrollbar = false })<CR>'
-  vim.keymap.set('n', key, rhs)
-end

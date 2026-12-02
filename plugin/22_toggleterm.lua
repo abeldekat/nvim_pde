@@ -28,7 +28,7 @@ local toggle_off = function()
   if vim.fn.winnr('$') > 1 then
     -- Guess and remember current direction if there is at least one split
     local info = vim.fn.getwininfo(state.toggle.win)
-    state.direction = info[1].width == vim.o.columns and 'horizontal ' or 'vertical '
+    state.direction = info[1].width == vim.o.columns and ' ' or 'vertical '
   end
   -- Close window and hide buffer
   vim.api.nvim_win_hide(state.toggle.win)
