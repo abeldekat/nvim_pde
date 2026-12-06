@@ -65,6 +65,7 @@ local make_override_match = function(match, ctx, picker_opts)
     -- Find index of potential hint
     local char = query[1]
     local hinted_index = hinted_chars_inv[char]
+    -- TODO: Attempt to compare nil with number
     if not hinted_index or hinted_index > ctx.max_hints then return match(stritems, inds, query, opts) end
 
     -- Valid hint
