@@ -65,7 +65,6 @@ local make_override_match = function(match, ctx, picker_opts)
     -- Find index of potential hint
     local char = query[1]
     local hinted_index = hinted_chars_inv[char]
-    -- TODO: Attempt to compare nil with number
     if not hinted_index or hinted_index > ctx.max_hints then return match(stritems, inds, query, opts) end
 
     -- Valid hint
@@ -94,7 +93,7 @@ local add_hints = function(buf_id, max_hints, do_autosubmit, picker_opts)
 end
 
 local init_show_ctx = function(items, ctx, picker_opts)
-  if not ctx.max_hints then ctx.max_hints = math.min(#picker_opts.hinted.chars, #items) end
+  if ctx.max_hints == -1 then ctx.max_hints = math.min(#picker_opts.hinted.chars, #items) end
   local all_items = MiniPick.get_picker_items() or {}
 
   local result = {}
@@ -138,7 +137,7 @@ local on_pick_start_event = function()
   if not picker_opts.hinted.enable then return end -- opt-in per picker...
 
   local use_autosubmit = picker_opts.hinted.use_autosubmit
-  local runtime_ctx = { hinted_index = nil, max_hints = nil, use_autosubmit = use_autosubmit }
+  local runtime_ctx = { hinted_index = nil, max_hints = -1, use_autosubmit = use_autosubmit }
   local src = picker_opts.source
   src.match = make_override_match(src.match, runtime_ctx, picker_opts)
   src.show = make_override_show(src.show, runtime_ctx, picker_opts)
