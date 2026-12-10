@@ -5,9 +5,10 @@
 -- ron: rusty object notation, rasi: rofi, rst: python
 local languages = { -- 46
   -- These are already pre-installed with Neovim. Used as an example.
-  -- 'lua',
-  -- 'vimdoc',
-  -- 'markdown',
+  'diff',
+  'lua',
+  'markdown',
+  'vimdoc',
   --
   'awk',
   'bash',
@@ -15,7 +16,6 @@ local languages = { -- 46
   'c',
   'cpp',
   'css',
-  'diff',
   'fennel',
   'git_config',
   'gitcommit',
