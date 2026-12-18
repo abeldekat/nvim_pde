@@ -1,3 +1,6 @@
+-- On windows, testing mini.nvim, no need for lint
+if vim.fn.has('win32') then return end
+
 local lint = require('lint')
 
 lint.linters_by_ft = {

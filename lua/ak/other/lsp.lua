@@ -1,3 +1,6 @@
+-- On windows, testing mini.nvim, no need for an lsp
+if vim.fn.has('win32') then return end
+
 vim.lsp.enable({
   'basedpyright',
   'bashls',
