@@ -35,7 +35,7 @@ end)
 -- Filetype: markdown =========================================================
 on_filetype('markdown', function()
   -- On windows, testing mini.nvim, no need for markdown-preview
-  if vim.fn.has('win32') then return end
+  if vim.fn.has('win32') == 1 then return end
 
   local build = function()
     vim.cmd.packadd('markdown-preview.nvim')

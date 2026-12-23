@@ -1,7 +1,7 @@
 -- vim.o.formatexpr = "v:lua.require'conform'.formatexpr()" -- conform for gq
 
 -- On windows, testing mini.nvim, no need for conform
-if vim.fn.has('win32') then return end
+if vim.fn.has('win32') == 1 then return end
 
 require('conform').setup({
   default_format_opts = { lsp_format = 'fallback' },
