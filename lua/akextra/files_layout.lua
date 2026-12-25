@@ -84,12 +84,6 @@ local center_set_config = function(config, win_id, show, is_focused, vert)
     config.row = math.floor(0.5 * (vim.o.lines - (v.align_horizontal and v.height or config.height)))
   end
   config.height = not show and 1 or config.height
-
-  if show then
-    local line_count = vim.api.nvim_buf_line_count(vim.api.nvim_win_get_buf(win_id))
-    config.footer = { { line_count > config.height and ' · ' or '', 'MiniFilesTitle' } }
-    config.footer_pos = 'right'
-  end
   vim.api.nvim_win_set_config(win_id, config)
 end
 
@@ -135,7 +129,6 @@ local right = function(windows, _)
     local win_id = win.win_id
     local config = vim.api.nvim_win_get_config(win_id)
     config.col = offset + config.col
-    config.footer = config.footer and '' or config.footer
     vim.api.nvim_win_set_config(win_id, config)
   end
 end
@@ -155,7 +148,6 @@ local full_screen = function(windows, _)
     config.col, config.height = col, height
     -- Set the width, and ensure there is no gap after last window
     config.width = (i == nr_of_windows and (vim.o.columns - col) or col_distance) - x_margin
-    config.footer = config.footer and '' or config.footer
 
     -- Schedule is needed to ensure that max height is always set
     vim.schedule(function() pcall(vim.api.nvim_win_set_config, win_id, config) end)
