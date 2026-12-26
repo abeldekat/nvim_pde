@@ -18,4 +18,6 @@ starter.setup({
     },
   },
   footer = function() return '' end,
+  -- Removed the '-'
+  query_updaters = 'abcdefghijklmnopqrstuvwxyz0123456789_.',
 })

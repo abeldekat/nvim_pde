@@ -104,7 +104,7 @@ local center = function(windows, idx_focused)
     end
   end
 
-  -- Apply, starting from left_offset.
+  -- Apply, starting from left_offset
   local show = false
   for i = 1, #windows do
     local width, config, win_id = get_win_data(windows, i)
@@ -114,13 +114,13 @@ local center = function(windows, idx_focused)
       show = show and (vim.o.columns - left_offset) >= width
     end
     config.col = show and left_offset or col_focused
-    if show then left_offset = left_offset + width end
+    left_offset = show and left_offset + width or left_offset
     center_set_config(config, win_id, show, i == idx_focused, vert)
   end
   if #left_hidden > 0 then center_update_first_visible_title(windows, left_hidden[1] + 1) end
 end
 
-local right = function(windows, _)
+local right = function(windows)
   -- In the default layout, the first window is aligned to the left edge of the editor
   -- Here, the last window is aligned to the right edge of the editor
   local config_last_window = vim.api.nvim_win_get_config(windows[#windows].win_id)
@@ -133,7 +133,7 @@ local right = function(windows, _)
   end
 end
 
-local full_screen = function(windows, _)
+local full_screen = function(windows)
   local nr_of_windows = #windows
   -- All windows have (almost) the same width
   local col_distance = math.floor(vim.o.columns / nr_of_windows)
@@ -171,28 +171,30 @@ local ensure_layout = function(args)
   -- Built-in layout, return early
   if layout_current == 'L' and not is_full_screen then return end
 
-  -- If there is no state, return early
+  -- Return if there is no state
   local state = MiniFiles.get_explorer_state()
   if state == nil then return end
-
-  -- Optimize: If event is not for first window, return early
+  -- Optimize: Return if event is not for first window
   local windows = state.windows
   if not (args.data.win_id == windows[1].win_id) then return end
 
-  -- If the index of the focused window is not found, return early
+  -- Apply
+  if is_full_screen then return full_screen(windows) end
+  if layout_current == 'R' then return right(windows) end
+
   local idx_focused
   local path_focused = state.branch[state.depth_focus]
   for i, w in ipairs(windows) do
     if w.path == path_focused then idx_focused = i end
   end
-  if idx_focused == nil then return end
+  if idx_focused ~= nil then return center(windows, idx_focused) end
+end
 
-  -- Make explorer appear full screen
-  if is_full_screen then return full_screen(windows, idx_focused) end
-
-  -- Apply center or right in all other cases
-  local layout_fn = layout_current == 'C' and center or right
-  layout_fn(windows, idx_focused)
+local open_from_starter = function(...)
+  local orig_cmdheight = vim.o.cmdheight
+  vim.o.cmdheight = 0
+  MiniFiles.open(...)
+  vim.o.cmdheight = orig_cmdheight
 end
 
 local FilesLayout = {}
@@ -212,5 +214,12 @@ FilesLayout.toggle_full_screen = toggle_full_screen
 FilesLayout.traverse = function()
   layout_current = layout_next[layout_current]
   MiniFiles.refresh()
+end
+-- Optional, can be used instead of MiniFiles.open.
+-- If buffer is 'ministarter', the windows move visibly to the new position.
+-- That happens because the starter echoes "" on bufleave
+FilesLayout.open = function(...)
+  local open = vim.bo.filetype == 'ministarter' and open_from_starter or MiniFiles.open
+  open(...)
 end
 return FilesLayout

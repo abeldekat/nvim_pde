@@ -80,13 +80,16 @@ nmap_leader('bw', '<Cmd>lua MiniBufremove.wipeout()<CR>',        'Wipeout')
 nmap_leader('bW', '<Cmd>lua MiniBufremove.wipeout(0, true)<CR>', 'Wipeout!')
 
 -- e is for 'Explore' and 'Edit'.
-local edit_config_file = function(filename) -- added
-  return string.format('<Cmd>edit %s/%s<CR>', vim.fn.stdpath('config'), filename)
+local explore_cwd = function() (FilesLayout or MiniFiles).open() end --changed
+local explore_at_file = function() -- changed
+  (FilesLayout or MiniFiles).open(vim.bo.filetype == 'ministarter' and vim.fn.getcwd() or vim.api.nvim_buf_get_name(0))
 end
 local edit_plugin_file = function(filename)
   return string.format('<Cmd>edit %s/plugin/%s<CR>', vim.fn.stdpath('config'), filename)
 end
-local explore_at_file = '<Cmd>lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>'
+local edit_config_file = function(filename) -- added
+  return string.format('<Cmd>edit %s/%s<CR>', vim.fn.stdpath('config'), filename)
+end
 local explore_quickfix = function()
   vim.cmd(vim.fn.getqflist({ winid = true }).winid ~= 0 and 'cclose' or 'copen')
 end
@@ -94,7 +97,7 @@ local explore_locations = function()
   vim.cmd(vim.fn.getloclist(0, { winid = true }).winid ~= 0 and 'lclose' or 'lopen')
 end
 
-nmap_leader('ed', '<Cmd>lua MiniFiles.open()<CR>',          'Directory')
+nmap_leader('ed', explore_cwd,                              'Directory')
 nmap_leader('ef', explore_at_file,                          'File directory')
 nmap_leader('ei', '<Cmd>edit $MYVIMRC<CR>',                 'init.lua')
 nmap_leader('ek', edit_plugin_file('20_keymaps.lua'),       'Keymaps config')
