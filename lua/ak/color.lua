@@ -2,7 +2,7 @@
 -- See: colors.txt
 
 -- using sed for color and prefer_light:
-local color = 'minischeme'
+local color = 'minimelange'
 local prefer_light = false
 -- end using sed
 
