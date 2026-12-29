@@ -4,6 +4,9 @@
 
 ![1724703946](https://github.com/user-attachments/assets/4fac0567-81fe-48c2-8d79-88b9744803a0)
 
+> [!NOTE]
+> This repository has been archived on 20261229
+
 Neovim config based on [MiniMax]
 
 > [!NOTE]
